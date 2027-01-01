@@ -1,0 +1,5 @@
+pyTelegramBotAPI==4.37.1
+ccxt==4.5.92
+yfinance==1.8.0
+feedparser==6.0.14
+python-dotenv==1.2.4
