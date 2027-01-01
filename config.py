@@ -20,6 +20,5 @@ SIGNAL_COOLDOWN = 300
 CANDLE_DOMINANCE_RATIO = 0.999
 # Файл с настройками подписчиков
 STATE_FILE = "subscribers.json"
-
-if not BOT_TOKEN:
-    raise ValueError("BOT_TOKEN не найден в .env!")
+# Наличие BOT_TOKEN проверяется при запуске в main.py,
+# чтобы модули можно было импортировать в тестах без .env.

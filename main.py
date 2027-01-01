@@ -26,7 +26,9 @@ from utils import escape_markdown
 
 logger = logging.getLogger(__name__)
 
-bot = telebot.TeleBot(BOT_TOKEN)
+# Заглушка нужна только для импорта модуля в тестах без .env;
+# перед реальным запуском наличие токена проверяется в __main__.
+bot = telebot.TeleBot(BOT_TOKEN or "0:TEST_TOKEN_ONLY")
 store = SubscriberStore()
 monitor = MarketMonitor(bot, store)
 news_monitor = NewsMonitor(bot, store)
@@ -190,6 +192,8 @@ def menu_rates(call):
 
 
 if __name__ == "__main__":
+    if not BOT_TOKEN:
+        raise ValueError("BOT_TOKEN не найден в .env!")
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
