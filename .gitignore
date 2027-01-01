@@ -1,7 +1,8 @@
-# Секреты
+# Секреты и состояние
 .env
 .env.*
 !.env.example
+subscribers.json
 
 # Python
 __pycache__/
