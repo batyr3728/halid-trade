@@ -3,7 +3,7 @@ import logging
 import telebot
 from telebot import types
 
-from config import BOT_TOKEN
+from config import BOT_TOKEN, VERSION
 from data import (
     BOOLEAN_PREFS,
     COMMODITY_ASSETS,
@@ -86,7 +86,7 @@ def start(message):
     prefs = store.ensure(chat_id)
     text = (
         f"Ассаляму алейкум, {escape_markdown(message.from_user.first_name)}!\n\n"
-        "Вы зашли в бот *Halid-Trade*.\nРаботаем только с реальным рынком.\n\n"
+        "Вы зашли в бот *Halid-Trade* (v" + VERSION + ").\nРаботаем только с реальным рынком.\n\n"
         "Выберите раздел ниже:"
     )
     bot.send_message(chat_id, text, parse_mode="Markdown", reply_markup=get_main_menu())

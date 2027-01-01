@@ -5,6 +5,8 @@ load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
+VERSION = "1.1"
+
 # Порог изменения цены между двумя последовательными проверками, %
 ALERT_THRESHOLD = 0.05
 # Интервалы опроса источников, сек
